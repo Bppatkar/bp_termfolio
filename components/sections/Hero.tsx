@@ -6,13 +6,7 @@ import { SiGithub, SiLeetcode } from '@icons-pack/react-simple-icons';
 import { LinkedInIcon } from '../ui/icons';
 import TerminalCard from '@/components/ui/TerminalCard';
 import MagneticName from '@/components/ui/MagneticName';
-
-const STATS = [
-  { label: 'repositories', value: '120+' },
-  { label: 'contributions', value: '2.2k+' },
-  { label: 'problems solved', value: '169+' },
-  { label: 'projects built', value: '20+' },
-];
+import { PROFILE, HERO_STATS } from '@/lib/constants';
 
 export default function Hero() {
   return (
@@ -54,7 +48,7 @@ export default function Hero() {
             className="font-mono-terminal text-sm sm:text-base lg:text-base text-(--text-secondary) mb-5 sm:mb-6"
           >
             JavaScript Developer · building scalable web apps with Next.js,
-            TypeScript &amp; MERN Stack.
+            TypeScript &amp; MERN stack.
           </motion.p>
 
           {/* Stats row */}
@@ -64,7 +58,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-6 sm:mb-8"
           >
-            {STATS.map((stat) => (
+            {HERO_STATS.map((stat) => (
               <div
                 key={stat.label}
                 className="border border-(--border) rounded-lg p-2.5 sm:p-3 text-center hover:border-(--neon) hover:neon-glow-border transition"
@@ -103,7 +97,7 @@ export default function Hero() {
             {/* Social links */}
             <div className="flex items-center gap-3 sm:gap-4 ml-1 sm:ml-2">
               <a
-                href="https://github.com/Bppatkar"
+                href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-(--text-secondary) hover:text-(--neon) transition"
@@ -111,7 +105,7 @@ export default function Hero() {
                 <SiGithub size={20} />
               </a>
               <a
-                href="https://www.linkedin.com/in/bppatkar/"
+                href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-(--text-secondary) hover:text-(--neon) transition"
@@ -119,7 +113,7 @@ export default function Hero() {
                 <LinkedInIcon size={20} />
               </a>
               <a
-                href="https://leetcode.com/u/Bppatkar/"
+                href={PROFILE.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-(--text-secondary) hover:text-(--neon) transition"

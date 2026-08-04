@@ -2,26 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-
-const LINES = [
-  { cmd: 'whoami', output: ['bhanu.patkar'] },
-  {
-    cmd: 'cat role.txt',
-    output: ['javascript developer', 'MERN & Next.js stack'],
-  },
-  {
-    cmd: 'ls repos/ --stars',
-    output: [
-      'JS_Knowledge ★ 1',
-      'learning_c_cpp_dsa ★ 2',
-      '110+ repositories total',
-    ],
-  },
-  {
-    cmd: 'cat leetcode.txt',
-    output: ['169+ problems solved · rank #1,001,252'],
-  },
-];
+import { TERMINAL_LINES as LINES } from '@/lib/constants';
 
 export default function TerminalCard() {
   const [visibleLines, setVisibleLines] = useState(0);
@@ -35,7 +16,7 @@ export default function TerminalCard() {
   }, [visibleLines]);
 
   return (
-    <div className="  w-full max-w-2xl border border-(--border) rounded-lg overflow-hidden bg-(--bg-elevated)">
+    <div className="w-full max-w-2xl border border-(--border) rounded-lg overflow-hidden bg-(--bg-elevated)">
       {/* Title bar */}
       <div className="flex items-center justify-between px-4 py-2.5 border-b border-(--border)">
         <div className="flex items-center gap-2">
@@ -55,7 +36,7 @@ export default function TerminalCard() {
       </div>
 
       {/* Terminal body */}
-      <div className="p-5  font-mono-terminal text-sm space-y-3 min-h-45 lg:min-h-40">
+      <div className="p-5 font-mono-terminal text-sm space-y-3 min-h-45 lg:min-h-40">
         {LINES.slice(0, visibleLines).map((line, i) => (
           <motion.div
             key={i}

@@ -1,11 +1,24 @@
 'use client';
 
-import { motion, useMotionValue, useTransform, useSpring, MotionValue } from 'framer-motion';
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  useSpring,
+  MotionValue,
+} from 'framer-motion';
 import { useRef } from 'react';
+import { PROFILE } from '@/lib/constants';
 
-const NAME = 'Bhanu Pratap Patkar.';
+const NAME = PROFILE.name;
 
-function Letter({ char, mouseX }: { char: string; mouseX: MotionValue<number> }) {
+function Letter({
+  char,
+  mouseX,
+}: {
+  char: string;
+  mouseX: MotionValue<number>;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
 
   const distance = useTransform(mouseX, (val) => {
