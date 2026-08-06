@@ -1,48 +1,15 @@
 'use client';
 
-import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import TechMarquee from '../ui/TechMarquee';
 import {
   ABOUT_INTRO,
   ABOUT_OPEN_TO,
   ABOUT_STATUS,
-  TECH_STACK,
+  EXPERIENCE,
 } from '@/lib/constants';
-import TechMarquee from '../ui/TechMarquee';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
-  const stackRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        '.tech-badge',
-        { opacity: 0, y: 20, scale: 0.7 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.5,
-          stagger: 0.05,
-          ease: 'back.out(1.7)',
-          scrollTrigger: {
-            trigger: stackRef.current,
-            start: 'top 85%',
-          },
-        }
-      );
-
-      // Fonts/layout shift ke baad trigger positions recalculate karo
-      window.addEventListener('load', () => ScrollTrigger.refresh());
-    },
-    { scope: stackRef }
-  );
-
   return (
     <section
       id="about"
@@ -69,7 +36,6 @@ export default function About() {
           {ABOUT_INTRO}
         </motion.h2>
 
-        {/* Tech stack with staggered icon reveal */}
         {/* Tech stack marquee */}
         <div className="mb-10">
           <p className="font-mono-terminal text-xs text-(--neon) mb-4">
@@ -99,6 +65,49 @@ export default function About() {
             {ABOUT_OPEN_TO}
           </p>
         </motion.div>
+
+        {/* Experience timeline */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.25 }}
+          className="mt-10"
+        >
+          <p className="font-mono-terminal text-xs text-(--neon) mb-4">
+            $ cat experience.log
+          </p>
+          {EXPERIENCE.map((exp) => (
+            <div
+              key={exp.company}
+              className="border border-(--border) rounded-lg p-5 hover:border-(--neon) transition"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 className="font-semibold text-(--text-primary)">
+                  {exp.role}
+                </h3>
+                <span className="font-mono-terminal text-xs text-(--text-secondary)">
+                  {exp.duration}
+                </span>
+              </div>
+              <p className="text-sm text-(--neon) mb-3">
+                {exp.company} · {exp.location}
+              </p>
+              <ul className="space-y-2">
+                {exp.points.map((point, i) => (
+                  <li
+                    key={i}
+                    className="text-sm text-(--text-secondary) leading-relaxed flex gap-2"
+                  >
+                    <span className="text-(--neon)">▸</span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </motion.div>
+
         <motion.a
           href="#projects"
           initial={{ opacity: 0, y: 10 }}

@@ -1,6 +1,8 @@
 import {
   SiJavascript,
   SiTypescript,
+  SiHtml5,
+  SiCss,
   SiReact,
   SiNextdotjs,
   SiRedux,
@@ -10,18 +12,27 @@ import {
   SiExpress,
   SiMongodb,
   SiPostgresql,
+  SiGithubactions,
+  SiCloudinary,
   SiRedis,
   SiDocker,
+  SiSwagger,
   SiGit,
+  SiGithub,
   SiSocketdotio,
   SiPrisma,
+  SiDrizzle,
   SiMongoose,
-  SiJest,
   SiTestinglibrary,
   SiPostman,
+  SiRender,
+  SiVercel,
+  SiJest,
   SiGraphql,
+  SiNginx,
+  SiLinux,
 } from '@icons-pack/react-simple-icons';
-import { Cloud } from 'lucide-react';
+import { Cloud, Server, Repeat, TestTube2 } from 'lucide-react';
 
 export const PROFILE = {
   name: 'Bhanu Pratap Patkar.',
@@ -35,7 +46,7 @@ export const PROFILE = {
 export const HERO_STATS = [
   { label: 'repositories', value: '120+' },
   { label: 'contributions', value: '2.2k+' },
-  { label: 'problems Solved', value: '169+' },
+  { label: 'problems Solved', value: '200+' },
   { label: 'projects Built', value: '20+' },
 ];
 
@@ -74,6 +85,8 @@ export const TECH_STACK = [
     items: [
       { name: 'JavaScript', Icon: SiJavascript },
       { name: 'TypeScript', Icon: SiTypescript },
+      { name: 'HTML5', Icon: SiHtml5 },
+      { name: 'CSS3', Icon: SiCss },
     ],
   },
   {
@@ -82,6 +95,7 @@ export const TECH_STACK = [
       { name: 'React.js', Icon: SiReact },
       { name: 'Next.js', Icon: SiNextdotjs },
       { name: 'Redux Toolkit', Icon: SiRedux },
+      { name: 'RTK Query', Icon: Repeat },
       { name: 'Tailwind CSS', Icon: SiTailwindcss },
       { name: 'Material-UI', Icon: SiMui },
     ],
@@ -91,6 +105,12 @@ export const TECH_STACK = [
     items: [
       { name: 'Node.js', Icon: SiNodedotjs },
       { name: 'Express.js', Icon: SiExpress },
+      { name: 'Socket.IO', Icon: SiSocketdotio },
+    ],
+  },
+  {
+    category: 'Database & Cache',
+    items: [
       { name: 'MongoDB', Icon: SiMongodb },
       { name: 'PostgreSQL', Icon: SiPostgresql },
       { name: 'Redis', Icon: SiRedis },
@@ -101,6 +121,7 @@ export const TECH_STACK = [
     category: 'ORM / ODM',
     items: [
       { name: 'Prisma', Icon: SiPrisma },
+      { name: 'Drizzle', Icon: SiDrizzle },
       { name: 'Mongoose', Icon: SiMongoose },
     ],
   },
@@ -110,18 +131,42 @@ export const TECH_STACK = [
       { name: 'Jest', Icon: SiJest },
       { name: 'React Testing Library', Icon: SiTestinglibrary },
       { name: 'Postman', Icon: SiPostman },
+      { name: 'Supertest', Icon: TestTube2 },
+      { name: 'Swagger', Icon: SiSwagger },
     ],
   },
   {
-    category: 'Infra',
+    category: 'Cloud & DevOps',
     items: [
       { name: 'Docker', Icon: SiDocker },
-      { name: 'AWS', Icon: Cloud },
-      { name: 'Git/GitHub', Icon: SiGit },
+      { name: 'AWS EC2', Icon: Cloud },
+      { name: 'Nginx', Icon: SiNginx },
+      { name: 'PM2', Icon: Server },
+      { name: 'GitHub Actions', Icon: SiGithubactions },
+      { name: 'Cloudinary', Icon: SiCloudinary },
+      { name: 'Render', Icon: SiRender },
+      { name: 'Vercel', Icon: SiVercel },
     ],
   },
   {
-    category: 'Real-time',
-    items: [{ name: 'Socket.IO', Icon: SiSocketdotio }],
+    category: 'Tools',
+    items: [
+      { name: 'Git', Icon: SiGit },
+      { name: 'GitHub', Icon: SiGithub },
+      { name: 'Linux', Icon: SiLinux },
+    ],
+  },
+];
+
+export const EXPERIENCE = [
+  {
+    role: 'MERN Stack Developer Intern',
+    company: 'Gut Lernen Technocraft Pvt. Ltd.',
+    location: 'Pune, India',
+    duration: 'Nov 2025 – Apr 2026',
+    points: [
+      'Developed 10+ responsive React and Next.js components integrating REST APIs and secure authentication, collaborating cross-functionally with backend and design teams through Git-based workflows.',
+      'Built and integrated 10+ REST API endpoints using Express.js and MongoDB, covering authentication and CRUD features; performed debugging, unit testing and deployment following Agile development practices.',
+    ],
   },
 ];
