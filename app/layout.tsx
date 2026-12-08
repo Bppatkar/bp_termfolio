@@ -1,21 +1,25 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono, Inter } from 'next/font/google';
+import { Geist, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import ThemeProvider from '@/components/theme/ThemeProvider';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import HelloIntro from '@/components/portfolio/HelloIntro';
+
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+});
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-jetbrains-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'Bhanu Pratap Patkar | JavaScript Developer | Bppatkar',
+  title: 'Bhanu Pratap Patkar | Full-Stack & Systems Engineer',
   description:
-    'JavaScript Developer specializing in React, Next.js, Node.js, Express.js, PostgreSQL, MongoDB, Typescript, and more. Passionate about building scalable web applications and delivering exceptional user experiences.',
+    'Software Engineer specializing in Next.js, TypeScript, MERN, System Design (LLD/HLD), Redis, Docker, AWS EC2, GenAI orchestration, and JavaScript DSA.',
 };
 
 export default function RootLayout({
@@ -24,11 +28,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body
-        className={`${jetbrainsMono.variable} ${inter.variable} antialiased`}
+        className={`${geistSans.variable} ${jetbrainsMono.variable} antialiased flex flex-col min-h-dvh selection:bg-emerald-500/25 selection:text-emerald-300`}
       >
-        {children}
+        <ThemeProvider>
+          <HelloIntro/>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

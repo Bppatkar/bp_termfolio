@@ -1,103 +1,132 @@
-// // components/layout/Navbar.tsx
-// 'use client';
+'use client';
 
-// import { useState, useEffect } from 'react';
-// import { motion } from 'framer-motion';
-// import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Menu, X } from 'lucide-react';
+import ThemeToggle from '@/components/theme/ThemeToggle';
 
-// const navItems = [
-//   { name: 'Home', href: '#home' },
-//   { name: 'About', href: '#about' },
-//   { name: 'Skills', href: '#skills' },
-//   { name: 'Projects', href: '#projects' },
-//   { name: 'Contact', href: '#contact' },
-// ];
+const NAV_LINKS = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/resume', label: 'Resume' },
+  { href: '/contact', label: 'Contact' },
+];
 
-// export default function Navbar() {
-//   const [isOpen, setIsOpen] = useState(false);
-//   const [activeSection, setActiveSection] = useState('home');
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-//   useEffect(() => {
-//     const observer = new IntersectionObserver(
-//       (entries) => {
-//         entries.forEach(entry => {
-//           if (entry.isIntersecting) {
-//             setActiveSection(entry.target.id);
-//           }
-//         });
-//       },
-//       { threshold: 0.3 }
-//     );
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
 
-//     navItems.forEach(({ href }) => {
-//       const el = document.querySelector(href);
-//       if (el) observer.observe(el);
-//     });
+    if (!menuOpen) return;
 
-//     return () => observer.disconnect();
-//   }, []);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
 
-//   return (
-//     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-(--border)">
-//       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-//         <div className="flex items-center justify-between h-14">
-//           {/* Terminal-style prompt */}
-//           <span className="font-mono-terminal text-sm text-(--neon)">
-//             <span className="text-(--text-secondary)">$</span> Bppatkar@portfolio
-//             <span className="text-(--text-secondary) ml-2">~</span>
-//           </span>
+    window.addEventListener('keydown', handleKeyDown);
 
-//           {/* Desktop Menu */}
-//           <div className="hidden md:flex items-center gap-6">
-//             {navItems.map(({ name, href }) => (
-//               <a
-//                 key={name}
-//                 href={href}
-//                 className={`text-sm font-mono-terminal transition ${
-//                   activeSection === href.slice(1)
-//                     ? 'text-(--neon)'
-//                     : 'text-(--text-secondary) hover:text-(--neon)'
-//                 }`}
-//               >
-//                 {name}
-//               </a>
-//             ))}
-//           </div>
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
 
-//           {/* Mobile Menu Button */}
-//           <button
-//             onClick={() => setIsOpen(!isOpen)}
-//             className="md:hidden text-(--text-secondary) hover:text-(--neon) transition"
-//           >
-//             {isOpen ? <X size={20} /> : <Menu size={20} />}
-//           </button>
-//         </div>
+  return (
+    <>
+      <header className="sticky top-0 z-50 w-full border-b border-(--border)/80 bg-(--bg)/85 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link
+            href="/"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center gap-2.5 font-mono text-xs font-medium tracking-wide text-(--text-primary)"
+          >
+            <span className="h-2 w-2 rounded-full bg-(--accent) shadow-[0_0_10px_var(--accent)]" />
+            <span>Bhanu.pratap</span>
+          </Link>
 
-//         {/* Mobile Menu */}
-//         <motion.div
-//           initial={false}
-//           animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
-//           transition={{ duration: 0.3 }}
-//           className="md:hidden overflow-hidden"
-//         >
-//           <div className="flex flex-col gap-2 py-4 border-t border-(--border)">
-//             {navItems.map(({ name, href }) => (
-//               <a
-//                 key={name}
-//                 href={href}
-//                 onClick={() => setIsOpen(false)}
-//                 className={`text-sm font-mono-terminal px-3 py-2 rounded transition ${
-//                   activeSection === href.slice(1)
-//                     ? 'text-(--neon) bg-(--neon)/10'
-//                     : 'text-(--text-secondary) hover:text-(--neon)'
-//                 }`}
-//               >
-//                 $ cd {name.toLowerCase()}
-//               </a>
-//             ))}
-//           </div>
-//         </motion.div>
-//       </div>
-//     </nav>
-//   );
-// }
+          {/* Desktop Nav */}
+          <nav className="hidden items-center gap-6 text-sm sm:flex">
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`transition ${
+                    isActive
+                      ? 'font-medium text-(--accent)'
+                      : 'text-(--text-secondary) hover:text-(--text-primary)'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <ThemeToggle />
+          </nav>
+
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 sm:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-(--border) bg-(--surface) text-(--text-primary) transition hover:border-(--accent)"
+            >
+              {menuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Theme-Aware Full-Height Frosted Wall + Floating Menu */}
+      {menuOpen && (
+        <>
+          <div
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+            style={{ backgroundColor: 'var(--backdrop)' }}
+            className="fixed inset-x-0 top-14 z-40 h-[calc(100dvh-3.5rem)] bg-(--bg)/70 backdrop-blur-md sm:hidden"
+          />
+          <nav
+            aria-label="Mobile navigation"
+            className="fixed inset-x-0 top-14 z-50 border-b border-(--border) bg-(--bg)/95 px-4 py-4 shadow-lg backdrop-blur-xl sm:hidden"
+          >
+            <div className="flex flex-col gap-1.5">
+              {NAV_LINKS.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-sm transition ${
+                      isActive
+                        ? 'bg-(--accent-soft) font-medium text-(--accent)'
+                        : 'text-(--text-secondary) hover:bg-(--surface) hover:text-(--text-primary)'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-(--accent)" />
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        </>
+      )}
+    </>
+  );
+}

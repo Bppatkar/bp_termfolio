@@ -32,141 +32,168 @@ import {
   SiNginx,
   SiLinux,
 } from '@icons-pack/react-simple-icons';
-import { Cloud, Server, Repeat, TestTube2 } from 'lucide-react';
+import { Cloud, Server, Repeat, TestTube2, Binary, Network, Sparkles } from 'lucide-react';
 
 export const PROFILE = {
-  name: 'Bhanu Pratap Patkar.',
-  role: 'JavaScript Developer',
-  tagline: 'building scalable web apps with Next.js, TypeScript & MERN stack.',
+  name: 'Bhanu Pratap Patkar',
+  role: 'Full-Stack & Systems Engineer',
+  tagline:
+    'Building production Next.js, TypeScript, and MERN systems — engineered with Redis caching, fault-tolerant LLD, Docker, AWS EC2, and AI orchestration.',
+  location: 'Jabalpur, India',
+  email: 'bhanupratappatkar777@gmail.com',
   github: 'https://github.com/Bppatkar',
   linkedin: 'https://www.linkedin.com/in/bppatkar/',
   leetcode: 'https://leetcode.com/u/Bppatkar/',
+  npm: 'https://www.npmjs.com/package/bhanu-pratap-patkar',
+  npxCommand: 'npx bhanu-pratap-patkar',
 };
 
-export const HERO_STATS = [
-  { label: 'repositories', value: '120+' },
-  { label: 'contributions', value: '2.2k+' },
-  { label: 'problems Solved', value: '200+' },
-  { label: 'projects Built', value: '20+' },
+export const HERO_METRICS = [
+  { value: '25+', label: 'Production REST APIs' },
+  { value: '2.2k+', label: 'GitHub Contributions' },
+  { value: '150+', label: 'JS DSA Patterns' },
 ];
 
-export const TERMINAL_LINES = [
-  { cmd: 'whoami', output: ['Bhanu.patkar'] },
+export const ABOUT_STATUS =
+  'Focused on building reliable full-stack systems with Next.js, Node.js, Redis, Docker, and AWS EC2 while sharpening LLD, HLD, GenAI workflows, and JavaScript DSA.';
+
+export const CAPABILITY_GROUPS = [
   {
-    cmd: 'cat role.txt',
-    output: ['javascript developer', 'MERN & Next.js stack'],
-  },
-  {
-    cmd: 'ls repos/ --stars',
-    output: [
-      'JS_Knowledge ★ 1',
-      'learning_c_cpp_dsa ★ 2',
-      '110+ repositories total',
+    title: 'Web & Product',
+    items: [
+      'Next.js 16 & React 19',
+      'TypeScript & JavaScript',
+      'Redux Toolkit & RTK Query',
+      'Tailwind CSS v4',
     ],
   },
   {
-    cmd: 'cat leetcode.txt',
-    output: ['169+ problems solved · rank #1,001,252'],
+    title: 'Backend & Systems',
+    items: [
+      'Node.js & Express.js',
+      'MongoDB & PostgreSQL',
+      'Redis Caching & Socket.IO',
+      'LLD, FSM & Idempotency',
+    ],
+  },
+  {
+    title: 'Cloud, DevOps & QA',
+    items: [
+      'Docker & AWS EC2',
+      'Nginx & PM2 Clustering',
+      'GitHub Actions CI/CD',
+      'Jest, Supertest & Swagger',
+    ],
+  },
+  {
+    title: 'AI & Core CS',
+    items: [
+      'JavaScript DSA (150+ Patterns)',
+      'OpenRouter & DeepSeek APIs',
+      'Visual AI Workflow DAGs',
+      'Prisma, Drizzle & Mongoose',
+    ],
   },
 ];
 
-export const ABOUT_INTRO =
-  "I'm a Full-stack developer specializing in the MERN stack and Next.js, building production-grade web applications from architecture to deployment.";
-
-export const ABOUT_STATUS =
-  'Currently deepening my skills in microservices architecture and sharpening DSA in JavaScript to write more efficient, scalable systems.';
-
-export const ABOUT_OPEN_TO =
-  'Remote roles where I can own features end-to-end and ship real products with a team. Feel free to connect.';
-
 export const TECH_STACK = [
   {
-    category: 'Languages',
+    category: 'Languages & Core CS',
     items: [
-      { name: 'JavaScript', Icon: SiJavascript },
-      { name: 'TypeScript', Icon: SiTypescript },
-      { name: 'HTML5', Icon: SiHtml5 },
-      { name: 'CSS3', Icon: SiCss },
+      { name: 'JavaScript', Icon: SiJavascript, color: '#EAB308' },
+      { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6' },
+      { name: 'HTML5', Icon: SiHtml5, color: '#E34F26' },
+      { name: 'CSS3', Icon: SiCss, color: '#1572B6' },
+      { name: 'DSA (JS)', Icon: Binary, color: '#F59E0B' },
     ],
   },
   {
     category: 'Frontend',
     items: [
-      { name: 'React.js', Icon: SiReact },
-      { name: 'Next.js', Icon: SiNextdotjs },
-      { name: 'Redux Toolkit', Icon: SiRedux },
-      { name: 'RTK Query', Icon: Repeat },
-      { name: 'Tailwind CSS', Icon: SiTailwindcss },
-      { name: 'Material-UI', Icon: SiMui },
+      { name: 'React.js', Icon: SiReact, color: '#06B6D4' },
+      { name: 'Next.js', Icon: SiNextdotjs, color: 'currentColor' },
+      { name: 'Redux Toolkit', Icon: SiRedux, color: '#764ABC' },
+      { name: 'RTK Query', Icon: Repeat, color: '#8B5CF6' },
+      { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#06B6D4' },
+      { name: 'Material-UI', Icon: SiMui, color: '#007FFF' },
     ],
   },
   {
-    category: 'Backend',
+    category: 'Backend & Systems',
     items: [
-      { name: 'Node.js', Icon: SiNodedotjs },
-      { name: 'Express.js', Icon: SiExpress },
-      { name: 'Socket.IO', Icon: SiSocketdotio },
+      { name: 'Node.js', Icon: SiNodedotjs, color: '#339933' },
+      { name: 'Express.js', Icon: SiExpress, color: 'currentColor' },
+      { name: 'Socket.IO', Icon: SiSocketdotio, color: 'currentColor' },
+      { name: 'GraphQL', Icon: SiGraphql, color: '#E10098' },
+      { name: 'LLD / HLD', Icon: Network, color: '#10B981' },
+      { name: 'GenAI & LLMs', Icon: Sparkles, color: '#8B5CF6' },
     ],
   },
   {
-    category: 'Database & Cache',
+    category: 'Database & ORM',
     items: [
-      { name: 'MongoDB', Icon: SiMongodb },
-      { name: 'PostgreSQL', Icon: SiPostgresql },
-      { name: 'Redis', Icon: SiRedis },
-      { name: 'GraphQL', Icon: SiGraphql },
-    ],
-  },
-  {
-    category: 'ORM / ODM',
-    items: [
-      { name: 'Prisma', Icon: SiPrisma },
-      { name: 'Drizzle', Icon: SiDrizzle },
-      { name: 'Mongoose', Icon: SiMongoose },
-    ],
-  },
-  {
-    category: 'Testing',
-    items: [
-      { name: 'Jest', Icon: SiJest },
-      { name: 'React Testing Library', Icon: SiTestinglibrary },
-      { name: 'Postman', Icon: SiPostman },
-      { name: 'Supertest', Icon: TestTube2 },
-      { name: 'Swagger', Icon: SiSwagger },
+      { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
+      { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
+      { name: 'Redis', Icon: SiRedis, color: '#DC382D' },
+      { name: 'Prisma', Icon: SiPrisma, color: '#2D9CDB' },
+      { name: 'Drizzle', Icon: SiDrizzle, color: '#84CC16' },
+      { name: 'Mongoose', Icon: SiMongoose, color: '#EF4444' },
     ],
   },
   {
     category: 'Cloud & DevOps',
     items: [
-      { name: 'Docker', Icon: SiDocker },
-      { name: 'AWS EC2', Icon: Cloud },
-      { name: 'Nginx', Icon: SiNginx },
-      { name: 'PM2', Icon: Server },
-      { name: 'GitHub Actions', Icon: SiGithubactions },
-      { name: 'Cloudinary', Icon: SiCloudinary },
-      { name: 'Render', Icon: SiRender },
-      { name: 'Vercel', Icon: SiVercel },
+      { name: 'Docker', Icon: SiDocker, color: '#2496ED' },
+      { name: 'AWS EC2', Icon: Cloud, color: '#FF9900' },
+      { name: 'Nginx', Icon: SiNginx, color: '#009639' },
+      { name: 'PM2', Icon: Server, color: '#7C3AED' },
+      { name: 'GitHub Actions', Icon: SiGithubactions, color: '#2088FF' },
+      { name: 'Cloudinary', Icon: SiCloudinary, color: '#3448C5' },
+      { name: 'Vercel', Icon: SiVercel, color: 'currentColor' },
+      { name: 'Render', Icon: SiRender, color: '#6366F1' },
     ],
   },
   {
-    category: 'Tools',
+    category: 'Testing & Tools',
     items: [
-      { name: 'Git', Icon: SiGit },
-      { name: 'GitHub', Icon: SiGithub },
-      { name: 'Linux', Icon: SiLinux },
+      { name: 'Jest', Icon: SiJest, color: '#C21325' },
+      { name: 'Testing Library', Icon: SiTestinglibrary, color: '#E33332' },
+      { name: 'Supertest', Icon: TestTube2, color: '#10B981' },
+      { name: 'Postman', Icon: SiPostman, color: '#FF6C37' },
+      { name: 'Swagger', Icon: SiSwagger, color: '#65A30D' },
+      { name: 'Git', Icon: SiGit, color: '#F05032' },
+      { name: 'GitHub', Icon: SiGithub, color: 'currentColor' },
+      { name: 'Linux', Icon: SiLinux, color: '#F59E0B' },
     ],
   },
 ];
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  location: string;
+  joiningDate: string;
+  duration: string;
+  stack: string[];
+  points: string[];
+}
 
-export const EXPERIENCE = [
-  {
-    role: 'MERN Stack Developer Intern',
-    company: 'Gut Lernen Technocraft Pvt. Ltd.',
-    location: 'Pune, India',
-    duration: 'Nov 2025 – Apr 2026',
-    points: [
-      'Developed 10+ responsive React and Next.js components integrating REST APIs and secure authentication, collaborating cross-functionally with backend and design teams through Git-based workflows.',
-      'Built and integrated 10+ REST API endpoints using Express.js and MongoDB, covering authentication and CRUD features; performed debugging, unit testing and deployment following Agile development practices.',
-    ],
-  },
+/**
+ * PLUG-AND-PLAY EXPERIENCE SECTION
+ * Abhi ye empty rakha hai kyunki koi fake experience nahi dikhana hai.
+ * Jab bhi aap job ya internship join karo, neeche wale block ko uncomment
+ * karke apni real details bhar dena — UI apne aap render ho jayega.
+ */
+export const EXPERIENCE: ExperienceItem[] = [
+  // {
+  //   role: 'Software Engineer (Full-Stack)',
+  //   company: 'Company Name Pvt. Ltd.',
+  //   location: 'City / Remote',
+  //   joiningDate: 'Jan 2027',
+  //   duration: 'Jan 2027 – Present',
+  //   stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'],
+  //   points: [
+  //     'Architected and shipped production APIs and frontend modules end-to-end.',
+  //     'Improved API latency and reliability using Redis caching and automated CI/CD.',
+  //   ],
+  // },
 ];
