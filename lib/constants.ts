@@ -32,7 +32,15 @@ import {
   SiNginx,
   SiLinux,
 } from '@icons-pack/react-simple-icons';
-import { Cloud, Server, Repeat, TestTube2, Binary, Network, Sparkles } from 'lucide-react';
+import {
+  Cloud,
+  Server,
+  Repeat,
+  TestTube2,
+  Binary,
+  Network,
+  Sparkles,
+} from 'lucide-react';
 
 export const PROFILE = {
   name: 'Bhanu Pratap Patkar',
@@ -40,7 +48,7 @@ export const PROFILE = {
   tagline:
     'Building production Next.js, TypeScript, and MERN systems — engineered with Redis caching, fault-tolerant LLD, Docker, AWS EC2, and AI orchestration.',
   location: 'Jabalpur, India',
-  email: 'bhanupratappatkar777@gmail.com',
+  email: 'bppatkar.dev@gmail.com',
   github: 'https://github.com/Bppatkar',
   linkedin: 'https://www.linkedin.com/in/bppatkar/',
   leetcode: 'https://leetcode.com/u/Bppatkar/',
