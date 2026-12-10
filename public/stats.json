@@ -1,0 +1,47 @@
+{
+  "github": {
+    "publicRepos": 113,
+    "followers": 2,
+    "currentStreak": 23,
+    "longestStreak": 56,
+    "yearlyContributions": {
+      "2023": 37,
+      "2024": 222,
+      "2025": 1380,
+      "2026": 632
+    }
+  },
+  "leetcode": {
+    "solved": 187,
+    "easy": 95,
+    "medium": 84,
+    "hard": 8,
+    "ranking": 908667,
+    "recentSubmissions": [
+      {
+        "title": "Linked List Cycle II",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1787588860"
+      },
+      {
+        "title": "Linked List Cycle II",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1787587148"
+      },
+      {
+        "title": "Linked List Cycle II",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1787587132"
+      }
+    ],
+    "totals": {
+      "easy": 961,
+      "medium": 2105,
+      "hard": 967
+    }
+  },
+  "lastUpdated": "2026-08-25T01:37:21.880Z"
+}

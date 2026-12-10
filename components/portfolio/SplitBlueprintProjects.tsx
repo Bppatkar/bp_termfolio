@@ -1,27 +1,41 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, FolderGit2, LayoutGrid, Play } from 'lucide-react';
 import { SiGithub } from '@icons-pack/react-simple-icons';
-import {
-  ARCHIVE_PROJECTS,
-  FLAGSHIP_PROJECTS,
-  type FlagshipProject,
-} from '@/lib/projects';
+import { ARCHIVE_PROJECTS, FLAGSHIP_PROJECTS } from '@/lib/projects';
 import ProjectSimulatorRenderer from './ProjectSimulators';
+import LivePreviewModal from './LivePreviewModal';
 
 interface SplitBlueprintProjectsProps {
   isStandalonePage?: boolean;
 }
 
+// Desktop sticky top offsets: each next card leaves ~44px of the previous card's title bar peeking out
+const STACK_TOP_CLASSES = [
+  'lg:top-[64px]',
+  'lg:top-[108px]',
+  'lg:top-[152px]',
+  'lg:top-[196px]',
+];
+
 export default function SplitBlueprintProjects({
   isStandalonePage = false,
 }: SplitBlueprintProjectsProps) {
-  const [selectedId, setSelectedId] = useState<string>(FLAGSHIP_PROJECTS[0].id);
-  const [showArchive, setShowArchive] = useState(false);
+  const [archiveView, setArchiveView] = useState<'stream' | 'grid'>('stream');
+  const [preview, setPreview] = useState<{ title: string; url: string } | null>(
+    null
+  );
 
-  const activeProject: FlagshipProject =
-    FLAGSHIP_PROJECTS.find((p) => p.id === selectedId) ?? FLAGSHIP_PROJECTS[0];
+  const handleOpenPreview = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    title: string,
+    url: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || url.includes('npmjs.com')) return;
+    e.preventDefault();
+    setPreview({ title, url });
+  };
 
   return (
     <section
@@ -29,10 +43,10 @@ export default function SplitBlueprintProjects({
       className={
         isStandalonePage
           ? 'py-12 sm:py-16'
-          : 'scroll-mt-20 border-t border-(--border)/80 py-16'
+          : 'scroll-mt-16 border-t border-(--border)/80 py-16'
       }
     >
-      {/* Header */}
+      {/* Section Header */}
       <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-(--accent)">
@@ -49,199 +63,318 @@ export default function SplitBlueprintProjects({
           )}
         </div>
         <p className="max-w-md text-sm text-(--text-secondary)">
-          Select any system to inspect its architecture, trade-offs, and interactive runtime
-          simulator.
+          Scroll to stack each system — click the live simulator controls inside any card to test
+          how it behaves under load.
         </p>
       </div>
 
-      {/* Split Layout: Left Hairline Index | Right Sticky Blueprint Panel */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left: Numbered Hairline List */}
-        <div className="divide-y divide-(--border) border-y border-(--border) lg:col-span-5">
-          {FLAGSHIP_PROJECTS.map((project) => {
-            const isActive = project.id === activeProject.id;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => setSelectedId(project.id)}
-                className={`group relative flex w-full cursor-pointer items-start gap-4 px-4 py-5 text-left transition-colors ${
-                  isActive ? 'bg-(--surface)' : 'hover:bg-(--surface)/60'
-                }`}
-              >
-                {/* Active Emerald Left Edge */}
-                <span
-                  className={`absolute bottom-0 left-0 top-0 w-[2px] transition-opacity ${
-                    isActive ? 'bg-(--accent) opacity-100' : 'bg-transparent opacity-0'
-                  }`}
-                />
+      {/* Sticky Stacking Cards Deck (Sticky on lg+, clean natural stack on mobile) */}
+      <div className="relative space-y-6 lg:space-y-10">
+        {FLAGSHIP_PROJECTS.map((project, idx) => {
+          const stickyTop = STACK_TOP_CLASSES[idx] ?? 'lg:top-[196px]';
 
-                <span
-                  className={`pt-0.5 font-mono text-xs ${
-                    isActive
-                      ? 'font-medium text-(--accent)'
-                      : 'text-(--text-secondary) group-hover:text-(--text-primary)'
-                  }`}
-                >
-                  {project.number}
-                </span>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-medium text-(--text-primary)">
-                      {project.title}
-                    </h3>
-                    <span className="font-mono text-[10px] text-(--text-secondary)">
-                      {isActive ? 'ACTIVE' : 'INSPECT'}
-                    </span>
+          return (
+            <article
+              key={project.id}
+              style={{
+                zIndex: 10 + idx,
+                boxShadow: '0 -8px 28px rgba(0, 0, 0, 0.14), var(--card-shadow)',
+              }}
+              className={`lg:sticky ${stickyTop} overflow-hidden rounded-2xl border border-(--border) bg-(--bg) transition-shadow duration-300`}
+            >
+              {/* Peeking macOS Window Header Strip (Always visible when next card stacks over it) */}
+              <div className="flex items-center justify-between gap-3 border-b border-(--border) bg-(--surface) px-4 py-2.5 backdrop-blur-xl sm:px-6">
+                <div className="flex min-w-0 items-center gap-3">
+                  {/* Subtle macOS Dots */}
+                  <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
                   </div>
-                  <p className="mt-1 text-xs text-(--text-secondary)">{project.subtitle}</p>
-                  <p className="mt-2 font-mono text-[11px] text-(--accent)">{project.domain}</p>
+
+                  <span className="font-mono text-xs font-semibold text-(--accent)">
+                    {project.number}
+                  </span>
+                  <span className="truncate text-xs font-semibold text-(--text-primary) sm:text-sm">
+                    {project.title}
+                  </span>
                 </div>
-              </button>
-            );
-          })}
-        </div>
 
-        {/* Right: Sticky Blueprint Panel */}
-        <div className="rounded-2xl border border-(--border) bg-(--surface) p-5 sm:p-6 lg:sticky lg:top-20 lg:col-span-7">
-          {/* Project Header + Links */}
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-(--border) pb-5">
-            <div>
-              <div className="font-mono text-[11px] text-(--accent)">
-                SYSTEM {activeProject.number} • {activeProject.domain}
-              </div>
-              <h3 className="mt-1 text-xl font-semibold tracking-tight text-(--text-primary)">
-                {activeProject.title}
-              </h3>
-              <p className="mt-1 font-mono text-xs text-(--text-secondary)">
-                {activeProject.architectureLine}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <a
-                href={activeProject.codeLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-(--border) bg-(--bg) px-3 py-1.5 text-xs font-medium text-(--text-primary) transition hover:border-(--accent)"
-              >
-                <SiGithub size={13} />
-                Source
-              </a>
-              <a
-                href={activeProject.liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-(--text-primary) px-3 py-1.5 text-xs font-medium text-(--bg) transition hover:opacity-90"
-              >
-                Live Demo
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Dedicated Interactive Beam Simulator */}
-          <div className="border-b border-(--border) py-5">
-            <ProjectSimulatorRenderer simulator={activeProject.simulator} />
-          </div>
-
-          {/* Engineering Notes & Tech Stack */}
-          <div className="space-y-4 pt-5">
-            <p className="text-sm leading-relaxed text-(--text-secondary)">
-              {activeProject.description}
-            </p>
-
-            <ul className="space-y-1.5">
-              {activeProject.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-xs leading-relaxed text-(--text-primary)"
-                >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-wrap gap-1.5 pt-2">
-              {activeProject.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-md border border-(--border) bg-(--bg) px-2.5 py-1 font-mono text-[11px] text-(--text-secondary)"
-                >
-                  {t}
+                <span className="hidden shrink-0 rounded-md border border-(--border) bg-(--bg) px-2.5 py-0.5 font-mono text-[10px] text-(--text-secondary) sm:inline-block">
+                  {project.domain}
                 </span>
-              ))}
-            </div>
-          </div>
-        </div>
+              </div>
+
+              {/* Card Body: Left Engineering Details | Right Interactive Simulator */}
+              <div className="grid grid-cols-1 gap-6 bg-(--surface) p-5 backdrop-blur-xl sm:p-7 lg:grid-cols-12 lg:items-start">
+                {/* Left Column: Narrative + Highlights + Stack + Actions */}
+                <div className="flex flex-col justify-between space-y-5 lg:col-span-5">
+                  <div className="space-y-3">
+                    <div className="font-mono text-[11px] font-medium text-(--accent)">
+                      {project.subtitle}
+                    </div>
+
+                    <p className="rounded-lg border border-(--border) bg-(--bg) px-3 py-2 font-mono text-[11px] leading-relaxed text-(--text-primary)">
+                      {project.architectureLine}
+                    </p>
+
+                    <p className="text-sm leading-relaxed text-(--text-secondary)">
+                      {project.description}
+                    </p>
+
+                    <ul className="space-y-2 pt-1">
+                      {project.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-xs leading-relaxed text-(--text-primary)"
+                        >
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="space-y-4 border-t border-(--border)/70 pt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-md border border-(--border) bg-(--bg) px-2 py-0.5 font-mono text-[10px] text-(--text-secondary)"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) =>
+                          handleOpenPreview(e, project.title, project.liveLink)
+                        }
+                        className="group inline-flex items-center gap-1.5 rounded-xl bg-(--text-primary) px-4 py-2 text-xs font-medium text-(--bg) transition hover:-translate-y-0.5 hover:opacity-90"
+                      >
+                        Live Preview
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </a>
+                      <a
+                        href={project.codeLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-(--border) bg-(--bg) px-3.5 py-2 text-xs font-medium text-(--text-primary) transition hover:-translate-y-0.5 hover:border-(--accent)"
+                      >
+                        <SiGithub size={13} />
+                        Source Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Interactive Simulator Box */}
+                <div className="rounded-2xl border border-(--border) bg-(--bg)/70 p-4 sm:p-5 lg:col-span-7">
+                  <ProjectSimulatorRenderer simulator={project.simulator} />
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      {/* Collapsible Minimal Hairline Archive */}
-      <div className="mt-12 border-t border-(--border) pt-6">
-        <button
-          type="button"
-          onClick={() => setShowArchive((prev) => !prev)}
-          aria-expanded={showArchive}
-          className="group flex w-full cursor-pointer items-center justify-between gap-4 text-left"
-        >
-          <div>
-            <span className="font-mono text-xs uppercase tracking-wider text-(--text-secondary) transition group-hover:text-(--text-primary)">
-              Engineering Archive ({ARCHIVE_PROJECTS.length} Additional Builds)
+      {/* Live Kinetic Engineering Archive (Always Animated + Grid Toggle) */}
+      <div className="mt-20 border-t border-(--border)/80 pt-10">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span
+              style={{
+                backgroundColor: 'var(--accent-soft)',
+                borderColor: 'var(--accent-border)',
+              }}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-(--accent)"
+            >
+              <FolderGit2 className="h-4 w-4" />
             </span>
-            <p className="mt-0.5 text-xs text-(--text-secondary)/80">
-              QuickChat, DeepSeek AI Clone, npm CLI Resume, and full-stack domain platforms
-            </p>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-(--text-primary)">
+                  Engineering Archive
+                </h3>
+                <span className="whitespace-nowrap rounded-full border border-(--border) bg-(--surface) px-2.5 py-0.5 font-mono text-[10px] text-(--accent)">
+                  {ARCHIVE_PROJECTS.length} builds
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-(--text-secondary)">
+                {archiveView === 'stream'
+                  ? 'Hover or hold any card to pause'
+                  : 'All supporting full-stack & CLI builds'}
+              </p>
+            </div>
           </div>
-          <ChevronDown
-            className={`h-4 w-4 shrink-0 text-(--text-secondary) transition-transform duration-200 ${
-              showArchive ? 'rotate-180 text-(--accent)' : ''
-            }`}
-          />
-        </button>
 
-        {showArchive && (
-          <div className="mt-5 divide-y divide-(--border)/70 border-y border-(--border)/70">
-            {ARCHIVE_PROJECTS.map((item) => (
-              <div
+          <button
+            type="button"
+            onClick={() =>
+              setArchiveView((prev) => (prev === 'stream' ? 'grid' : 'stream'))
+            }
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-(--border) bg-(--surface) px-3 py-1.5 font-mono text-[11px] text-(--text-secondary) transition hover:border-(--accent-border) hover:text-(--text-primary)"
+          >
+            {archiveView === 'stream' ? (
+              <>
+                <LayoutGrid className="h-3.5 w-3.5 text-(--accent)" />
+                Grid View
+              </>
+            ) : (
+              <>
+                <Play className="h-3.5 w-3.5 text-(--accent)" />
+                Kinetic Stream
+              </>
+            )}
+          </button>
+        </div>
+
+        {archiveView === 'stream' ? (
+          <div
+            className="archive-marquee-wrap relative overflow-hidden py-2"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+            }}
+          >
+            <div className="animate-archive-marquee gap-4">
+              {[...ARCHIVE_PROJECTS, ...ARCHIVE_PROJECTS].map((item, idx) => (
+                <article
+                  key={`${item.title}-${idx}`}
+                  style={{ boxShadow: 'var(--card-shadow)' }}
+                  className="group flex w-[285px] shrink-0 flex-col justify-between rounded-2xl border border-(--border) bg-(--surface) p-5 backdrop-blur-md transition-all duration-250 hover:-translate-y-1.5 hover:border-(--accent) sm:w-[320px]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] text-(--accent)">
+                        ARCHIVE #
+                        {String((idx % ARCHIVE_PROJECTS.length) + 1).padStart(
+                          2,
+                          '0'
+                        )}
+                      </span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-(--accent)/70 transition-transform group-hover:scale-125" />
+                    </div>
+                    <h4 className="mt-2.5 text-sm font-semibold text-(--text-primary)">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-(--text-secondary)">
+                      {item.focus}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 space-y-3 border-t border-(--border)/70 pt-3.5">
+                    <p className="truncate font-mono text-[10px] text-(--text-secondary)">
+                      {item.stack}
+                    </p>
+                    <div className="flex items-center gap-2 font-mono text-[11px]">
+                      <a
+                        href={item.codeLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-md border border-(--border) bg-(--bg) px-2.5 py-1 text-(--text-secondary) transition hover:text-(--text-primary)"
+                      >
+                        <SiGithub size={11} />
+                        Code
+                      </a>
+                      <a
+                        href={item.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          backgroundColor: 'var(--accent-soft)',
+                          borderColor: 'var(--accent-border)',
+                        }}
+                        className="inline-flex items-center gap-0.5 rounded-md border px-2.5 py-1 font-medium text-(--accent) transition hover:brightness-110"
+                        onClick={(e) =>
+                          handleOpenPreview(e, item.title, item.liveLink)
+                        }
+                      >
+                        Live
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ARCHIVE_PROJECTS.map((item, idx) => (
+              <article
                 key={item.title}
-                className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                style={{
+                  boxShadow: 'var(--card-shadow)',
+                  animationDelay: `${idx * 55}ms`,
+                }}
+                className="animate-archive-row flex flex-col justify-between rounded-2xl border border-(--border) bg-(--surface) p-5 backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-(--accent)"
               >
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-(--text-primary)">{item.title}</div>
-                  <div className="text-xs text-(--text-secondary)">{item.focus}</div>
+                <div>
+                  <span className="font-mono text-[10px] text-(--accent)">
+                    ARCHIVE #{String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h4 className="mt-2 text-sm font-semibold text-(--text-primary)">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-(--text-secondary)">
+                    {item.focus}
+                  </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4">
-                  <span className="font-mono text-[11px] text-(--text-secondary)">
+                <div className="mt-4 space-y-3 border-t border-(--border)/70 pt-3.5">
+                  <p className="font-mono text-[10px] text-(--text-secondary)">
                     {item.stack}
-                  </span>
-                  <div className="flex items-center gap-3 font-mono text-xs">
+                  </p>
+                  <div className="flex items-center gap-2 font-mono text-[11px]">
                     <a
                       href={item.codeLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-(--text-secondary) transition hover:text-(--text-primary)"
+                      className="inline-flex items-center gap-1 rounded-md border border-(--border) bg-(--bg) px-2.5 py-1 text-(--text-secondary) transition hover:text-(--text-primary)"
                     >
+                      <SiGithub size={11} />
                       Code
                     </a>
                     <a
                       href={item.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-medium text-(--accent) transition hover:opacity-80"
+                      style={{
+                        backgroundColor: 'var(--accent-soft)',
+                        borderColor: 'var(--accent-border)',
+                      }}
+                      className="inline-flex items-center gap-0.5 rounded-md border px-2.5 py-1 font-medium text-(--accent)"
+                      onClick={(e) =>
+                        handleOpenPreview(e, item.title, item.liveLink)
+                      }
                     >
                       Live
                       <ArrowUpRight className="h-3 w-3" />
                     </a>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}
       </div>
+
+      {preview && (
+        <LivePreviewModal
+          key={preview.url}
+          title={preview.title}
+          url={preview.url}
+          onClose={() => setPreview(null)}
+        />
+      )}
     </section>
   );
 }

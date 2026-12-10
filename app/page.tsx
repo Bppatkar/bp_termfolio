@@ -1,13 +1,13 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
-import { PROFILE, HERO_METRICS, CAPABILITY_GROUPS } from '@/lib/constants';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { PROFILE, HERO_METRICS } from '@/lib/constants';
+import { ArrowDownRight, Check, Copy } from 'lucide-react';
 import ConvergingArchitectureHub from '@/components/portfolio/ConvergingArchitectureHub';
 import SplitBlueprintProjects from '@/components/portfolio/SplitBlueprintProjects';
 import AnimatedName from '@/components/portfolio/AnimatedName';
 import SkillsGrid from '@/components/portfolio/SkillsGrid';
+import CodingStats from '@/components/portfolio/CodingStats';
 
 export default function Home() {
   const [copiedNpx, setCopiedNpx] = useState(false);
@@ -16,8 +16,8 @@ export default function Home() {
     try {
       await navigator.clipboard.writeText(PROFILE.npxCommand);
       setCopiedNpx(true);
-      setTimeout(() => setCopiedNpx(false), 2000); // Reset after 2 seconds
-    } catch (error) {
+      setTimeout(() => setCopiedNpx(false), 2000);
+    } catch {
       setCopiedNpx(false);
     }
   };
@@ -35,35 +35,33 @@ export default function Home() {
       {/* Hero Section */}
       <section className="grid grid-cols-1 gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:items-center">
         <div className="space-y-6 lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-(--accent)">
+          <div className="inline-flex items-center gap-2 rounded-full border border-(--accent-border) bg-(--accent-soft) px-3 py-1 font-mono text-[11px] font-medium text-(--accent)">
             <span className="h-1.5 w-1.5 rounded-full bg-(--accent)" />
             Available for Software Engineer Roles
           </div>
 
           <div className="space-y-3">
-            <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-(--text-primary) sm:text-5xl">
-              <AnimatedName name={PROFILE.name} />
-            </h1>
+            <AnimatedName name={PROFILE.name} />
             <p className="max-w-xl text-base leading-relaxed text-(--text-secondary) sm:text-lg">
               {PROFILE.tagline}
             </p>
           </div>
 
-          {/* Primary Actions (No duplicate Resume/Social buttons) */}
+          {/* Primary Actions */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link
+            <a
               href="#projects"
               onClick={handleScrollToProjects}
               className="inline-flex items-center gap-1.5 rounded-lg bg-(--text-primary) px-4 py-2.5 text-xs font-medium text-(--bg) transition hover:opacity-90"
             >
               Explore Projects
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+              <ArrowDownRight className="h-3.5 w-3.5" />
+            </a>
 
             <button
               type="button"
               onClick={handleCopyNpx}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-3.5 py-2.5 font-mono text-xs text-(--text-secondary) transition hover:border-emerald-500/40 hover:text-(--text-primary)"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-3.5 py-2.5 font-mono text-xs text-(--text-secondary) transition hover:border-(--accent-border) hover:text-(--text-primary)"
               title="Copy executable npm resume command"
             >
               <span>{PROFILE.npxCommand}</span>
@@ -97,8 +95,8 @@ export default function Home() {
 
       <SplitBlueprintProjects />
 
-      {/* Engineering Capabilities Matrix */}
       <SkillsGrid />
+      <CodingStats />
     </div>
   );
 }

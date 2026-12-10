@@ -5,6 +5,7 @@ import ThemeProvider from '@/components/theme/ThemeProvider';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import HelloIntro from '@/components/portfolio/HelloIntro';
+import AppleDock from '@/components/portfolio/AppleDock';
 
 const geistSans = Geist({
   subsets: ['latin'],
@@ -37,6 +38,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <AppleDock />
         </ThemeProvider>
       </body>
     </html>

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Database,
   GitBranch,
+  MousePointerClick,
   Play,
   RefreshCw,
   Server,
@@ -22,6 +23,7 @@ import type { SimulatorKey } from '@/lib/projects';
 function SocialSphereSimulator() {
   const [mode, setMode] = useState<'hit' | 'miss'>('hit');
   const [selectedNode, setSelectedNode] = useState<'nginx' | 'node' | 'redis' | 'mongo'>('node');
+  const [interacted, setInteracted] = useState(false);
 
   const notes = {
     nginx: 'TLS termination, Gzip compression & IP rate-limiting on AWS EC2 (Port 443 → 5000).',
@@ -32,40 +34,57 @@ function SocialSphereSimulator() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-(--text-secondary)">
-          AWS EC2 Request Lifecycle
-        </span>
-        <div className="inline-flex rounded-lg border border-(--border) bg-(--bg) p-0.5 font-mono text-[11px]">
+      {/* Interactive Header + High-Affordance Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--accent) opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-(--accent)" />
+          </span>
+          <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-(--text-primary)">
+            Interactive Cache Router
+          </span>
+        </div>
+
+        <div
+          className={`inline-flex items-center gap-1 rounded-xl border border-(--accent-border) bg-(--bg) p-1 font-mono text-[11px] shadow-sm ${
+            !interacted ? 'animate-cta-pulse' : ''
+          }`}
+        >
           <button
             type="button"
             onClick={() => {
               setMode('hit');
               setSelectedNode('redis');
+              setInteracted(true);
             }}
-            style={
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium transition-all ${
               mode === 'hit'
-                ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
-                : undefined
-            }
-            className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
-              mode === 'hit' ? 'font-medium' : 'text-(--text-secondary) hover:text-(--text-primary)'
+                ? 'bg-(--accent) text-white shadow-sm'
+                : 'text-(--text-secondary) hover:bg-(--surface) hover:text-(--text-primary)'
             }`}
           >
+            <Zap className="h-3 w-3" />
             Cache Hit • 11ms
           </button>
+
           <button
             type="button"
             onClick={() => {
               setMode('miss');
               setSelectedNode('mongo');
+              setInteracted(true);
             }}
-            className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
+            className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium transition-all ${
               mode === 'miss'
-                ? 'bg-blue-500/15 font-medium text-(--accent-blue)'
-                : 'text-(--text-secondary) hover:text-(--text-primary)'
+                ? 'bg-(--accent-blue) text-white shadow-sm'
+                : 'text-(--text-secondary) hover:bg-(--surface) hover:text-(--text-primary)'
             }`}
           >
+            {!interacted && mode === 'hit' && (
+              <span className="h-1.5 w-1.5 animate-ping rounded-full bg-(--accent-blue)" />
+            )}
+            <Database className="h-3 w-3" />
             Cache Miss • 68ms
           </button>
         </div>
@@ -76,12 +95,15 @@ function SocialSphereSimulator() {
         {/* Node 1: Nginx */}
         <button
           type="button"
-          onClick={() => setSelectedNode('nginx')}
+          onClick={() => {
+            setSelectedNode('nginx');
+            setInteracted(true);
+          }}
           style={selectedNode === 'nginx' ? { borderColor: 'var(--accent)' } : undefined}
-          className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
+          className={`group flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-all hover:-translate-y-0.5 ${
             selectedNode === 'nginx'
-              ? 'bg-(--bg)'
-              : 'border-(--border) bg-(--bg)/70 hover:border-(--text-secondary)/50'
+              ? 'bg-(--bg) shadow-sm'
+              : 'border-(--border) bg-(--bg)/70 hover:border-(--accent-border)'
           }`}
         >
           <div className="flex items-center gap-2.5">
@@ -93,22 +115,22 @@ function SocialSphereSimulator() {
               </div>
             </div>
           </div>
-          <span className="rounded border border-(--border) px-2 py-0.5 font-mono text-[10px] text-(--text-secondary)">
+          <span className="rounded border border-(--border) px-2 py-0.5 font-mono text-[10px] text-(--text-secondary) transition group-hover:border-(--accent-border) group-hover:text-(--accent)">
             443 → 5000
           </span>
         </button>
 
         {/* Vertical Beam Connector */}
         <div className="flex justify-center">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <line x1="12" y1="0" x2="12" y2="24" stroke="var(--border)" strokeWidth="1.5" />
+          <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+            <line x1="12" y1="0" x2="12" y2="22" stroke="var(--border)" strokeWidth="1.5" />
             <line
               x1="12"
               y1="0"
               x2="12"
-              y2="24"
+              y2="22"
               stroke="var(--accent)"
-              strokeWidth="2.2"
+              strokeWidth="2.4"
               className="animate-beam-fast"
             />
           </svg>
@@ -117,12 +139,15 @@ function SocialSphereSimulator() {
         {/* Node 2: Node / Express / Socket.IO */}
         <button
           type="button"
-          onClick={() => setSelectedNode('node')}
+          onClick={() => {
+            setSelectedNode('node');
+            setInteracted(true);
+          }}
           style={selectedNode === 'node' ? { borderColor: 'var(--accent)' } : undefined}
-          className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
+          className={`group flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-all hover:-translate-y-0.5 ${
             selectedNode === 'node'
-              ? 'bg-(--bg)'
-              : 'border-(--border) bg-(--bg)/70 hover:border-(--text-secondary)/50'
+              ? 'bg-(--bg) shadow-sm'
+              : 'border-(--border) bg-(--bg)/70 hover:border-(--accent-border)'
           }`}
         >
           <div className="flex items-center gap-2.5">
@@ -148,30 +173,30 @@ function SocialSphereSimulator() {
         </button>
 
         {/* Split Branch SVG Beam */}
-        <svg viewBox="0 0 400 34" fill="none" className="h-8 w-full">
+        <svg viewBox="0 0 400 32" fill="none" className="h-8 w-full">
           <path
-            d="M 200 0 L 200 14 Q 200 20 194 20 L 106 20 Q 100 20 100 26 L 100 34"
+            d="M 200 0 L 200 13 Q 200 19 194 19 L 106 19 Q 100 19 100 25 L 100 32"
             stroke="var(--border)"
             strokeWidth="1.5"
           />
           <path
-            d="M 200 0 L 200 14 Q 200 20 206 20 L 294 20 Q 300 20 300 26 L 300 34"
+            d="M 200 0 L 200 13 Q 200 19 206 19 L 294 19 Q 300 19 300 25 L 300 32"
             stroke="var(--border)"
             strokeWidth="1.5"
           />
 
           {mode === 'hit' ? (
             <path
-              d="M 200 0 L 200 14 Q 200 20 194 20 L 106 20 Q 100 20 100 26 L 100 34"
+              d="M 200 0 L 200 13 Q 200 19 194 19 L 106 19 Q 100 19 100 25 L 100 32"
               stroke="var(--accent)"
-              strokeWidth="2.4"
+              strokeWidth="2.6"
               className="animate-beam-fast"
             />
           ) : (
             <path
-              d="M 200 0 L 200 14 Q 200 20 206 20 L 294 20 Q 300 20 300 26 L 300 34"
+              d="M 200 0 L 200 13 Q 200 19 206 19 L 294 19 Q 300 19 300 25 L 300 32"
               stroke="var(--accent-blue)"
-              strokeWidth="2.4"
+              strokeWidth="2.6"
               className="animate-beam-fast"
             />
           )}
@@ -181,16 +206,20 @@ function SocialSphereSimulator() {
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
-            onClick={() => setSelectedNode('redis')}
+            onClick={() => {
+              setMode('hit');
+              setSelectedNode('redis');
+              setInteracted(true);
+            }}
             style={
               mode === 'hit'
                 ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
                 : undefined
             }
-            className={`cursor-pointer rounded-xl border p-3 text-left transition ${
+            className={`cursor-pointer rounded-xl border p-3 text-left transition-all hover:-translate-y-0.5 ${
               mode === 'hit'
-                ? ''
-                : 'border-(--border) bg-(--bg)/70 opacity-75 hover:opacity-100'
+                ? 'shadow-sm'
+                : 'border-(--border) bg-(--bg)/70 opacity-80 hover:border-(--accent-border) hover:opacity-100'
             }`}
           >
             <div className="flex items-center justify-between gap-1">
@@ -198,8 +227,8 @@ function SocialSphereSimulator() {
                 <Zap className="h-3.5 w-3.5 text-(--accent)" />
                 Redis Cache
               </span>
-              <span className="font-mono text-[10px] font-medium text-(--accent)">
-                {mode === 'hit' ? 'HIT' : 'MISS'}
+              <span className="font-mono text-[10px] font-semibold text-(--accent)">
+                {mode === 'hit' ? 'HIT' : 'CLICK'}
               </span>
             </div>
             <p className="mt-1 font-mono text-[10px] text-(--text-secondary)">
@@ -209,11 +238,15 @@ function SocialSphereSimulator() {
 
           <button
             type="button"
-            onClick={() => setSelectedNode('mongo')}
-            className={`cursor-pointer rounded-xl border p-3 text-left transition ${
+            onClick={() => {
+              setMode('miss');
+              setSelectedNode('mongo');
+              setInteracted(true);
+            }}
+            className={`cursor-pointer rounded-xl border p-3 text-left transition-all hover:-translate-y-0.5 ${
               mode === 'miss'
-                ? 'border-blue-500/60 bg-blue-500/10'
-                : 'border-(--border) bg-(--bg)/70 opacity-75 hover:opacity-100'
+                ? 'border-blue-500/70 bg-blue-500/12 shadow-sm'
+                : 'border-(--border) bg-(--bg)/70 opacity-80 hover:border-blue-500/40 hover:opacity-100'
             }`}
           >
             <div className="flex items-center justify-between gap-1">
@@ -221,8 +254,8 @@ function SocialSphereSimulator() {
                 <Database className="h-3.5 w-3.5 text-(--accent-blue)" />
                 MongoDB
               </span>
-              <span className="font-mono text-[10px] font-medium text-(--accent-blue)">
-                {mode === 'miss' ? 'QUERY' : 'IDLE'}
+              <span className="font-mono text-[10px] font-semibold text-(--accent-blue)">
+                {mode === 'miss' ? 'QUERY' : 'CLICK'}
               </span>
             </div>
             <p className="mt-1 font-mono text-[10px] text-(--text-secondary)">
@@ -232,9 +265,9 @@ function SocialSphereSimulator() {
         </div>
       </div>
 
-      {/* Fixed min-height LLD Note */}
+      {/* LLD Note + Subtle Interaction Hint */}
       <div className="min-h-[54px] rounded-lg border border-(--border) bg-(--bg) px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-(--text-secondary)">
-        <span className="font-medium text-(--accent)">LLD Note: </span>
+        <span className="font-semibold text-(--accent)">LLD Note: </span>
         {notes[selectedNode]}
       </div>
     </div>
@@ -251,6 +284,7 @@ const FSM_STATES: FsmState[] = ['IDLE', 'PENDING', 'RETRY_1', 'RETRY_2', 'COMMIT
 function EventuallyConsistentSimulator() {
   const [fsm, setFsm] = useState<FsmState>('IDLE');
   const [running, setRunning] = useState(false);
+  const [interacted, setInteracted] = useState(false);
   const [logs, setLogs] = useState<string[]>([
     'Ready: Click "Simulate 503 Storm" to watch exponential backoff + UUID idempotency.',
   ]);
@@ -266,6 +300,7 @@ function EventuallyConsistentSimulator() {
     timersRef.current.forEach(clearTimeout);
     timersRef.current = [];
 
+    setInteracted(true);
     setRunning(true);
     setFsm('PENDING');
     setLogs(['[t=0.0s] POST /submit (idempotency_key=uuid_7f9a) → Sending...']);
@@ -304,22 +339,27 @@ function EventuallyConsistentSimulator() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-(--text-secondary)">
-          5-State FSM + 503 Backoff
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--accent) opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-(--accent)" />
+          </span>
+          <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-(--text-primary)">
+            5-State FSM Simulator
+          </span>
+        </div>
+
         <button
           type="button"
           disabled={running}
           onClick={handleSimulate}
-          style={{
-            backgroundColor: 'var(--accent-soft)',
-            borderColor: 'var(--accent-border)',
-          }}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[11px] font-medium text-(--accent) transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-(--accent) px-3.5 py-2 font-mono text-[11px] font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 ${
+            !interacted ? 'animate-cta-pulse' : ''
+          }`}
         >
-          <RefreshCw className={`h-3 w-3 ${running ? 'animate-spin' : ''}`} />
-          {running ? 'Retrying...' : 'Simulate 503 Storm'}
+          <RefreshCw className={`h-3.5 w-3.5 ${running ? 'animate-spin' : ''}`} />
+          {running ? 'Simulating Backoff...' : 'Simulate 503 Storm'}
         </button>
       </div>
 
@@ -350,7 +390,7 @@ function EventuallyConsistentSimulator() {
                 }
                 className={`truncate rounded-lg border px-1 py-2 text-center font-mono text-[9px] font-medium transition-all sm:text-[10px] ${
                   isFault
-                    ? 'border-amber-500/60 bg-amber-500/15 text-amber-500'
+                    ? 'border-amber-500/70 bg-amber-500/15 text-amber-500'
                     : isActive || isPassed
                     ? ''
                     : 'border-(--border) bg-(--surface) text-(--text-secondary)'
@@ -362,7 +402,6 @@ function EventuallyConsistentSimulator() {
           })}
         </div>
 
-        {/* Animated Backoff Beam */}
         <svg viewBox="0 0 400 26" fill="none" className="mt-3 h-6 w-full">
           <line x1="16" y1="13" x2="384" y2="13" stroke="var(--border)" strokeWidth="1.5" />
           <line
@@ -371,12 +410,11 @@ function EventuallyConsistentSimulator() {
             x2="384"
             y2="13"
             stroke={fsm === 'RETRY_1' || fsm === 'RETRY_2' ? '#f59e0b' : 'var(--accent)'}
-            strokeWidth="2.4"
+            strokeWidth="2.6"
             className={running ? 'animate-beam-fast' : 'animate-beam'}
           />
         </svg>
 
-        {/* 3-Layer Duplicate Guard */}
         <div className="mt-2 grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
           <div className="rounded border border-(--border) bg-(--surface) px-2 py-1.5 text-(--text-secondary)">
             L1: Client Lock
@@ -390,8 +428,7 @@ function EventuallyConsistentSimulator() {
         </div>
       </div>
 
-      {/* Fixed min-height Event Stream Log */}
-      <div className="min-h-[112px] space-y-1.5 rounded-lg border border-(--border) bg-(--bg) p-3 font-mono text-[11px]">
+      <div className="min-h-[108px] space-y-1.5 rounded-lg border border-(--border) bg-(--bg) p-3 font-mono text-[11px]">
         {logs.map((entry, idx) => (
           <div key={idx} className="flex items-start gap-2">
             {entry.includes('503') ? (
@@ -422,6 +459,7 @@ const DAG_NODES = [
 function FutureBlinkDAGSimulator() {
   const [step, setStep] = useState<number>(3);
   const [pulsing, setPulsing] = useState(false);
+  const [interacted, setInteracted] = useState(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
@@ -434,6 +472,7 @@ function FutureBlinkDAGSimulator() {
     timersRef.current.forEach(clearTimeout);
     timersRef.current = [];
 
+    setInteracted(true);
     setPulsing(true);
     setStep(0);
 
@@ -449,21 +488,26 @@ function FutureBlinkDAGSimulator() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-(--text-secondary)">
-          Visual AI Workflow DAG
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--accent) opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-(--accent)" />
+          </span>
+          <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-(--text-primary)">
+            Visual AI Workflow DAG
+          </span>
+        </div>
+
         <button
           type="button"
           disabled={pulsing}
           onClick={handleRunPulse}
-          style={{
-            backgroundColor: 'var(--accent-soft)',
-            borderColor: 'var(--accent-border)',
-          }}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[11px] font-medium text-(--accent) transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-(--accent) px-3.5 py-2 font-mono text-[11px] font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 ${
+            !interacted ? 'animate-cta-pulse' : ''
+          }`}
         >
-          <Play className="h-3 w-3" />
+          <Play className="h-3.5 w-3.5 fill-current" />
           {pulsing ? 'Executing DAG...' : 'Run Flow Pulse'}
         </button>
       </div>
@@ -477,7 +521,10 @@ function FutureBlinkDAGSimulator() {
               <div key={node.id}>
                 <button
                   type="button"
-                  onClick={() => setStep(index)}
+                  onClick={() => {
+                    setStep(index);
+                    setInteracted(true);
+                  }}
                   style={
                     active
                       ? {
@@ -488,7 +535,7 @@ function FutureBlinkDAGSimulator() {
                       ? { borderColor: 'var(--accent-border)' }
                       : undefined
                   }
-                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-3.5 py-2.5 text-left transition ${
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-3.5 py-2.5 text-left transition hover:border-(--accent-border) ${
                     active ? '' : 'border-(--border) bg-(--surface)'
                   }`}
                 >
@@ -507,7 +554,7 @@ function FutureBlinkDAGSimulator() {
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-[10px] font-medium text-(--accent)">
+                  <span className="font-mono text-[10px] font-semibold text-(--accent)">
                     {active ? 'RUNNING' : done ? 'DONE' : 'QUEUED'}
                   </span>
                 </button>
@@ -523,7 +570,7 @@ function FutureBlinkDAGSimulator() {
                           x2="10"
                           y2="20"
                           stroke="var(--accent)"
-                          strokeWidth="2.2"
+                          strokeWidth="2.4"
                           className="animate-beam-fast"
                         />
                       )}
@@ -593,6 +640,7 @@ const DSA_SCENARIOS: ConstraintScenario[] = [
 
 function DSAConstraintSimulator() {
   const [selectedId, setSelectedId] = useState<string>('n1e5');
+  const [interacted, setInteracted] = useState(false);
   const scenario = DSA_SCENARIOS.find((s) => s.id === selectedId) ?? DSA_SCENARIOS[0];
 
   const steps = [
@@ -605,35 +653,39 @@ function DSAConstraintSimulator() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-(--text-secondary)">
-          4-Step Constraint Engine
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--accent) opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-(--accent)" />
+          </span>
+          <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-(--text-primary)">
+            4-Step Constraint Engine
+          </span>
+        </div>
+
+        <span className="inline-flex items-center gap-1 rounded-full border border-(--accent-border) bg-(--accent-soft) px-2.5 py-0.5 font-mono text-[10px] font-medium text-(--accent)">
+          <MousePointerClick className="h-3 w-3" />
+          Click any constraint
         </span>
-        <span className="font-mono text-[11px] text-(--accent)">Pick problem constraint</span>
       </div>
 
-      {/* Scenario Pills */}
-      <div className="flex flex-wrap gap-1.5">
-        {DSA_SCENARIOS.map((s) => {
+      {/* Tactile Scenario Pills */}
+      <div className="flex flex-wrap gap-2">
+        {DSA_SCENARIOS.map((s, idx) => {
           const isSelected = selectedId === s.id;
           return (
             <button
               key={s.id}
               type="button"
-              onClick={() => setSelectedId(s.id)}
-              style={
+              onClick={() => {
+                setSelectedId(s.id);
+                setInteracted(true);
+              }}
+              className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-medium transition-all hover:-translate-y-0.5 active:scale-95 ${
                 isSelected
-                  ? {
-                      borderColor: 'var(--accent)',
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                    }
-                  : undefined
-              }
-              className={`cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-[11px] transition ${
-                isSelected
-                  ? 'font-medium'
-                  : 'border-(--border) bg-(--bg) text-(--text-secondary) hover:text-(--text-primary)'
-              }`}
+                  ? 'border-(--accent) bg-(--accent) text-white shadow-sm'
+                  : 'border-(--border) bg-(--bg) text-(--text-secondary) hover:border-(--accent-border) hover:text-(--text-primary)'
+              } ${!interacted && idx === 1 ? 'animate-cta-pulse' : ''}`}
             >
               {s.label}
             </button>
@@ -674,7 +726,7 @@ function DSAConstraintSimulator() {
                         x2="4"
                         y2="20"
                         stroke="var(--accent)"
-                        strokeWidth="2"
+                        strokeWidth="2.2"
                         className="animate-beam-fast"
                       />
                     </svg>
@@ -687,7 +739,7 @@ function DSAConstraintSimulator() {
                   </div>
                   <div
                     className={`mt-0.5 text-xs ${
-                      isFinal ? 'font-medium text-(--accent)' : 'text-(--text-primary)'
+                      isFinal ? 'font-semibold text-(--accent)' : 'text-(--text-primary)'
                     }`}
                   >
                     {item.value}
