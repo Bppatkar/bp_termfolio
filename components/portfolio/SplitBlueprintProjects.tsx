@@ -1,17 +1,21 @@
 'use client';
 
-import { useState } from 'react';
-import { ArrowUpRight, FolderGit2, LayoutGrid, Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowUpRight,
+  FolderGit2,
+  LayoutGrid,
+  Play,
+  RotateCcw,
+} from 'lucide-react';
 import { SiGithub } from '@icons-pack/react-simple-icons';
 import { ARCHIVE_PROJECTS, FLAGSHIP_PROJECTS } from '@/lib/projects';
 import ProjectSimulatorRenderer from './ProjectSimulators';
-import LivePreviewModal from './LivePreviewModal';
 
 interface SplitBlueprintProjectsProps {
   isStandalonePage?: boolean;
 }
 
-// Desktop sticky top offsets: each next card leaves ~44px of the previous card's title bar peeking out
 const STACK_TOP_CLASSES = [
   'lg:top-[64px]',
   'lg:top-[108px]',
@@ -23,18 +27,43 @@ export default function SplitBlueprintProjects({
   isStandalonePage = false,
 }: SplitBlueprintProjectsProps) {
   const [archiveView, setArchiveView] = useState<'stream' | 'grid'>('stream');
-  const [preview, setPreview] = useState<{ title: string; url: string } | null>(
-    null
-  );
+  const [minimizedIds, setMinimizedIds] = useState<Record<string, boolean>>({});
+  const [closedIds, setClosedIds] = useState<Record<string, boolean>>({});
+  const [fullscreenId, setFullscreenId] = useState<string | null>(null);
 
-  const handleOpenPreview = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    title: string,
-    url: string
-  ) => {
-    if (e.metaKey || e.ctrlKey || url.includes('npmjs.com')) return;
-    e.preventDefault();
-    setPreview({ title, url });
+  useEffect(() => {
+    if (!fullscreenId) return;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFullscreenId(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [fullscreenId]);
+
+  const toggleMinimize = (id: string) => {
+    if (fullscreenId === id) setFullscreenId(null);
+    setMinimizedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleFullscreen = (id: string) => {
+    setMinimizedIds((prev) => ({ ...prev, [id]: false }));
+    setFullscreenId((prev) => (prev === id ? null : id));
+  };
+
+  const closeCard = (id: string) => {
+    if (fullscreenId === id) setFullscreenId(null);
+    setClosedIds((prev) => ({ ...prev, [id]: true }));
+  };
+
+  const reopenCard = (id: string) => {
+    setClosedIds((prev) => ({ ...prev, [id]: false }));
+    setMinimizedIds((prev) => ({ ...prev, [id]: false }));
   };
 
   return (
@@ -46,6 +75,16 @@ export default function SplitBlueprintProjects({
           : 'scroll-mt-16 border-t border-(--border)/80 py-16'
       }
     >
+      {/* Fullscreen Backdrop */}
+      {fullscreenId && (
+        <div
+          onClick={() => setFullscreenId(null)}
+          aria-hidden="true"
+          style={{ backgroundColor: 'var(--backdrop)' }}
+          className="fixed inset-0 z-50 backdrop-blur-md"
+        />
+      )}
+
       {/* Section Header */}
       <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -68,28 +107,93 @@ export default function SplitBlueprintProjects({
         </p>
       </div>
 
-      {/* Sticky Stacking Cards Deck (Sticky on lg+, clean natural stack on mobile) */}
+      {/* Sticky Stacking Cards Deck */}
       <div className="relative space-y-6 lg:space-y-10">
         {FLAGSHIP_PROJECTS.map((project, idx) => {
           const stickyTop = STACK_TOP_CLASSES[idx] ?? 'lg:top-[196px]';
+          const isMinimized = Boolean(minimizedIds[project.id]);
+          const isClosed = Boolean(closedIds[project.id]);
+          const isFullscreen = fullscreenId === project.id;
+
+          if (isClosed) {
+            return (
+              <div
+                key={project.id}
+                className="flex items-center justify-between rounded-2xl border border-dashed border-(--border) bg-(--surface) px-5 py-3.5 backdrop-blur-md"
+              >
+                <div className="flex items-center gap-2.5 font-mono text-xs text-(--text-secondary)">
+                  <span className="font-semibold text-(--accent)">{project.number}</span>
+                  <span>{project.title} closed</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => reopenCard(project.id)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--accent-border) bg-(--accent-soft) px-3 py-1.5 font-mono text-xs font-medium text-(--accent) transition hover:brightness-110"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Reopen
+                </button>
+              </div>
+            );
+          }
 
           return (
             <article
               key={project.id}
               style={{
-                zIndex: 10 + idx,
+                zIndex: isFullscreen ? 60 : 10 + idx,
                 boxShadow: '0 -8px 28px rgba(0, 0, 0, 0.14), var(--card-shadow)',
               }}
-              className={`lg:sticky ${stickyTop} overflow-hidden rounded-2xl border border-(--border) bg-(--bg) transition-shadow duration-300`}
+              className={`overflow-hidden rounded-2xl border border-(--border) bg-(--bg) transition-shadow duration-300 ${
+                isFullscreen
+                  ? 'animate-mac-zoom fixed inset-3 m-auto max-h-[90dvh] max-w-5xl overflow-y-auto sm:inset-8'
+                  : `lg:sticky ${stickyTop}`
+              }`}
             >
-              {/* Peeking macOS Window Header Strip (Always visible when next card stacks over it) */}
-              <div className="flex items-center justify-between gap-3 border-b border-(--border) bg-(--surface) px-4 py-2.5 backdrop-blur-xl sm:px-6">
+              {/* Interactive macOS Window Header Strip */}
+              <div
+                className={`flex items-center justify-between gap-3 bg-(--surface) px-4 py-2.5 backdrop-blur-xl sm:px-6 ${
+                  isMinimized ? '' : 'border-b border-(--border)'
+                }`}
+              >
                 <div className="flex min-w-0 items-center gap-3">
-                  {/* Subtle macOS Dots */}
-                  <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+                  {/* Working Traffic Lights */}
+                  <div className="group flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => closeCard(project.id)}
+                      title="Close card"
+                      aria-label={`Close ${project.title}`}
+                      className="flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-full bg-[#FF5F56] text-[10px] font-bold leading-none text-black/75 transition-transform active:scale-90 sm:h-3 sm:w-3 sm:hover:scale-110"
+                    >
+                      <span className="opacity-70 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                        ×
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleMinimize(project.id)}
+                      title={isMinimized ? 'Expand card' : 'Minimize card'}
+                      aria-label={isMinimized ? `Expand ${project.title}` : `Minimize ${project.title}`}
+                      className="flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-full bg-[#FFBD2E] text-[10px] font-bold leading-none text-black/75 transition-transform active:scale-90 sm:h-3 sm:w-3 sm:hover:scale-110"
+                    >
+                      <span className="opacity-70 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                        −
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleFullscreen(project.id)}
+                      title={isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
+                      aria-label={isFullscreen ? `Exit fullscreen ${project.title}` : `Fullscreen ${project.title}`}
+                      className="flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-full bg-[#27C93F] text-[10px] font-bold leading-none text-black/75 transition-transform active:scale-90 sm:h-3 sm:w-3 sm:hover:scale-110"
+                    >
+                      <span className="opacity-70 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                        {isFullscreen ? '↙' : '+'}
+                      </span>
+                    </button>
                   </div>
 
                   <span className="font-mono text-xs font-semibold text-(--accent)">
@@ -100,82 +204,97 @@ export default function SplitBlueprintProjects({
                   </span>
                 </div>
 
-                <span className="hidden shrink-0 rounded-md border border-(--border) bg-(--bg) px-2.5 py-0.5 font-mono text-[10px] text-(--text-secondary) sm:inline-block">
-                  {project.domain}
-                </span>
+                {isMinimized ? (
+                  <button
+                    type="button"
+                    onClick={() => toggleMinimize(project.id)}
+                    className="shrink-0 cursor-pointer font-mono text-[10px] font-medium text-(--accent) hover:underline"
+                  >
+                    expand ↗
+                  </button>
+                ) : (
+                  <span className="hidden shrink-0 rounded-md border border-(--border) bg-(--bg) px-2.5 py-0.5 font-mono text-[10px] text-(--text-secondary) sm:inline-block">
+                    {isFullscreen ? 'ESC to exit' : project.domain}
+                  </span>
+                )}
               </div>
 
-              {/* Card Body: Left Engineering Details | Right Interactive Simulator */}
-              <div className="grid grid-cols-1 gap-6 bg-(--surface) p-5 backdrop-blur-xl sm:p-7 lg:grid-cols-12 lg:items-start">
-                {/* Left Column: Narrative + Highlights + Stack + Actions */}
-                <div className="flex flex-col justify-between space-y-5 lg:col-span-5">
-                  <div className="space-y-3">
-                    <div className="font-mono text-[11px] font-medium text-(--accent)">
-                      {project.subtitle}
+              {/* Smooth Collapsible Card Body */}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isMinimized ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="grid grid-cols-1 gap-6 bg-(--surface) p-5 backdrop-blur-xl sm:p-7 lg:grid-cols-12 lg:items-start">
+                    {/* Left Column */}
+                    <div className="flex flex-col justify-between space-y-5 lg:col-span-5">
+                      <div className="space-y-3">
+                        <div className="font-mono text-[11px] font-medium text-(--accent)">
+                          {project.subtitle}
+                        </div>
+
+                        <p className="rounded-lg border border-(--border) bg-(--bg) px-3 py-2 font-mono text-[11px] leading-relaxed text-(--text-primary)">
+                          {project.architectureLine}
+                        </p>
+
+                        <p className="text-sm leading-relaxed text-(--text-secondary)">
+                          {project.description}
+                        </p>
+
+                        <ul className="space-y-2 pt-1">
+                          {project.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 text-xs leading-relaxed text-(--text-primary)"
+                            >
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="space-y-4 border-t border-(--border)/70 pt-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tech.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-md border border-(--border) bg-(--bg) px-2 py-0.5 font-mono text-[10px] text-(--text-secondary)"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <a
+                            href={project.liveLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-1.5 rounded-xl bg-(--text-primary) px-4 py-2 text-xs font-medium text-(--bg) transition hover:-translate-y-0.5 hover:opacity-90"
+                          >
+                            Live Demo
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          </a>
+                          <a
+                            href={project.codeLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-(--border) bg-(--bg) px-3.5 py-2 text-xs font-medium text-(--text-primary) transition hover:-translate-y-0.5 hover:border-(--accent)"
+                          >
+                            <SiGithub size={13} />
+                            Source Code
+                          </a>
+                        </div>
+                      </div>
                     </div>
 
-                    <p className="rounded-lg border border-(--border) bg-(--bg) px-3 py-2 font-mono text-[11px] leading-relaxed text-(--text-primary)">
-                      {project.architectureLine}
-                    </p>
-
-                    <p className="text-sm leading-relaxed text-(--text-secondary)">
-                      {project.description}
-                    </p>
-
-                    <ul className="space-y-2 pt-1">
-                      {project.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-xs leading-relaxed text-(--text-primary)"
-                        >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {/* Right Column: Interactive Simulator */}
+                    <div className="rounded-2xl border border-(--border) bg-(--bg)/70 p-4 sm:p-5 lg:col-span-7">
+                      <ProjectSimulatorRenderer simulator={project.simulator} />
+                    </div>
                   </div>
-
-                  <div className="space-y-4 border-t border-(--border)/70 pt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-md border border-(--border) bg-(--bg) px-2 py-0.5 font-mono text-[10px] text-(--text-secondary)"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <a
-                        href={project.liveLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) =>
-                          handleOpenPreview(e, project.title, project.liveLink)
-                        }
-                        className="group inline-flex items-center gap-1.5 rounded-xl bg-(--text-primary) px-4 py-2 text-xs font-medium text-(--bg) transition hover:-translate-y-0.5 hover:opacity-90"
-                      >
-                        Live Preview
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </a>
-                      <a
-                        href={project.codeLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-(--border) bg-(--bg) px-3.5 py-2 text-xs font-medium text-(--text-primary) transition hover:-translate-y-0.5 hover:border-(--accent)"
-                      >
-                        <SiGithub size={13} />
-                        Source Code
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Column: Interactive Simulator Box */}
-                <div className="rounded-2xl border border-(--border) bg-(--bg)/70 p-4 sm:p-5 lg:col-span-7">
-                  <ProjectSimulatorRenderer simulator={project.simulator} />
                 </div>
               </div>
             </article>
@@ -183,7 +302,7 @@ export default function SplitBlueprintProjects({
         })}
       </div>
 
-      {/* Live Kinetic Engineering Archive (Always Animated + Grid Toggle) */}
+      {/* Live Kinetic Engineering Archive */}
       <div className="mt-20 border-t border-(--border)/80 pt-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -293,9 +412,6 @@ export default function SplitBlueprintProjects({
                           borderColor: 'var(--accent-border)',
                         }}
                         className="inline-flex items-center gap-0.5 rounded-md border px-2.5 py-1 font-medium text-(--accent) transition hover:brightness-110"
-                        onClick={(e) =>
-                          handleOpenPreview(e, item.title, item.liveLink)
-                        }
                       >
                         Live
                         <ArrowUpRight className="h-3 w-3" />
@@ -352,9 +468,6 @@ export default function SplitBlueprintProjects({
                         borderColor: 'var(--accent-border)',
                       }}
                       className="inline-flex items-center gap-0.5 rounded-md border px-2.5 py-1 font-medium text-(--accent)"
-                      onClick={(e) =>
-                        handleOpenPreview(e, item.title, item.liveLink)
-                      }
                     >
                       Live
                       <ArrowUpRight className="h-3 w-3" />
@@ -366,15 +479,6 @@ export default function SplitBlueprintProjects({
           </div>
         )}
       </div>
-
-      {preview && (
-        <LivePreviewModal
-          key={preview.url}
-          title={preview.title}
-          url={preview.url}
-          onClose={() => setPreview(null)}
-        />
-      )}
     </section>
   );
 }
