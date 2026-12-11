@@ -8,7 +8,7 @@
       "2023": 37,
       "2024": 222,
       "2025": 1380,
-      "2026": 759
+      "2026": 761
     }
   },
   "leetcode": {
@@ -16,8 +16,14 @@
     "easy": 100,
     "medium": 115,
     "hard": 16,
-    "ranking": 747896,
+    "ranking": 748668,
     "recentSubmissions": [
+      {
+        "title": "Maximum Subarray",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1796982983"
+      },
       {
         "title": "Missing Number",
         "statusDisplay": "Accepted",
@@ -29,12 +35,6 @@
         "statusDisplay": "Accepted",
         "lang": "javascript",
         "timestamp": "1796707066"
-      },
-      {
-        "title": "Reconstruct Itinerary",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1796640806"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 999
     }
   },
-  "lastUpdated": "2026-12-10T05:25:27.051Z"
+  "lastUpdated": "2026-12-11T13:00:46.578Z"
 }
