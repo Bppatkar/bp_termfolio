@@ -16,8 +16,14 @@
     "easy": 100,
     "medium": 115,
     "hard": 16,
-    "ranking": 749384,
+    "ranking": 749785,
     "recentSubmissions": [
+      {
+        "title": "Reconstruct Itinerary",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1797219052"
+      },
       {
         "title": "Subtree of Another Tree",
         "statusDisplay": "Accepted",
@@ -29,12 +35,6 @@
         "statusDisplay": "Accepted",
         "lang": "javascript",
         "timestamp": "1797046314"
-      },
-      {
-        "title": "Maximum Subarray",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1796982983"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 1000
     }
   },
-  "lastUpdated": "2026-12-13T11:01:39.728Z"
+  "lastUpdated": "2026-12-14T11:49:43.792Z"
 }
