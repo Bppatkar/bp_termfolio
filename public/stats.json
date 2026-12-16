@@ -16,8 +16,14 @@
     "easy": 100,
     "medium": 115,
     "hard": 16,
-    "ranking": 750217,
+    "ranking": 750575,
     "recentSubmissions": [
+      {
+        "title": "Maximum Subarray",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1797392326"
+      },
       {
         "title": "Reconstruct Itinerary",
         "statusDisplay": "Accepted",
@@ -29,12 +35,6 @@
         "statusDisplay": "Accepted",
         "lang": "javascript",
         "timestamp": "1797140986"
-      },
-      {
-        "title": "Find if Path Exists in Graph",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1797046314"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 1001
     }
   },
-  "lastUpdated": "2026-12-15T17:49:08.622Z"
+  "lastUpdated": "2026-12-16T10:43:32.995Z"
 }
