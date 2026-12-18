@@ -2,7 +2,7 @@
   "github": {
     "publicRepos": 115,
     "followers": 2,
-    "currentStreak": 1,
+    "currentStreak": 0,
     "longestStreak": 56,
     "yearlyContributions": {
       "2023": 37,
@@ -12,29 +12,29 @@
     }
   },
   "leetcode": {
-    "solved": 231,
+    "solved": 233,
     "easy": 100,
-    "medium": 115,
+    "medium": 117,
     "hard": 16,
-    "ranking": 750575,
+    "ranking": 750948,
     "recentSubmissions": [
       {
-        "title": "Maximum Subarray",
+        "title": "Cheapest Flights Within K Stops",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797392326"
+        "timestamp": "1797564186"
       },
       {
-        "title": "Reconstruct Itinerary",
+        "title": "Cheapest Flights Within K Stops",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797219052"
+        "timestamp": "1797563564"
       },
       {
-        "title": "Subtree of Another Tree",
+        "title": "Number of Operations to Make Network Connected",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797140986"
+        "timestamp": "1797508394"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 1001
     }
   },
-  "lastUpdated": "2026-12-17T04:05:12.636Z"
+  "lastUpdated": "2026-12-18T03:27:27.483Z"
 }
