@@ -12,29 +12,29 @@
     }
   },
   "leetcode": {
-    "solved": 233,
+    "solved": 236,
     "easy": 100,
-    "medium": 117,
+    "medium": 120,
     "hard": 16,
-    "ranking": 750948,
+    "ranking": 735312,
     "recentSubmissions": [
       {
-        "title": "Cheapest Flights Within K Stops",
+        "title": "Implement Trie (Prefix Tree)",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797564186"
+        "timestamp": "1797609299"
       },
       {
-        "title": "Cheapest Flights Within K Stops",
+        "title": "Min Cost to Connect All Points",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797563564"
+        "timestamp": "1797575987"
       },
       {
-        "title": "Number of Operations to Make Network Connected",
+        "title": "Number of Ways to Arrive at Destination",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797508394"
+        "timestamp": "1797573019"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 1001
     }
   },
-  "lastUpdated": "2026-12-18T03:27:27.483Z"
+  "lastUpdated": "2026-12-19T03:22:25.720Z"
 }
