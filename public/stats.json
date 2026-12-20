@@ -1,47 +1,47 @@
 {
   "github": {
-    "publicRepos": 115,
+    "publicRepos": 116,
     "followers": 2,
-    "currentStreak": 0,
+    "currentStreak": 1,
     "longestStreak": 56,
     "yearlyContributions": {
       "2023": 37,
       "2024": 222,
       "2025": 1380,
-      "2026": 762
+      "2026": 763
     }
   },
   "leetcode": {
-    "solved": 236,
+    "solved": 239,
     "easy": 100,
-    "medium": 120,
-    "hard": 16,
-    "ranking": 735312,
+    "medium": 122,
+    "hard": 17,
+    "ranking": 723967,
     "recentSubmissions": [
       {
-        "title": "Implement Trie (Prefix Tree)",
+        "title": "Jump Game",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797609299"
+        "timestamp": "1797679004"
       },
       {
-        "title": "Min Cost to Connect All Points",
+        "title": "Jump Game",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797575987"
+        "timestamp": "1797676982"
       },
       {
-        "title": "Number of Ways to Arrive at Destination",
-        "statusDisplay": "Accepted",
+        "title": "Jump Game",
+        "statusDisplay": "Time Limit Exceeded",
         "lang": "javascript",
-        "timestamp": "1797573019"
+        "timestamp": "1797676625"
       }
     ],
     "totals": {
-      "easy": 980,
-      "medium": 2162,
-      "hard": 1001
+      "easy": 981,
+      "medium": 2164,
+      "hard": 1002
     }
   },
-  "lastUpdated": "2026-12-19T03:22:25.720Z"
+  "lastUpdated": "2026-12-20T03:01:50.960Z"
 }
