@@ -2,7 +2,7 @@
   "github": {
     "publicRepos": 116,
     "followers": 2,
-    "currentStreak": 1,
+    "currentStreak": 0,
     "longestStreak": 56,
     "yearlyContributions": {
       "2023": 37,
@@ -12,36 +12,36 @@
     }
   },
   "leetcode": {
-    "solved": 239,
+    "solved": 242,
     "easy": 100,
-    "medium": 122,
-    "hard": 17,
-    "ranking": 723967,
+    "medium": 123,
+    "hard": 19,
+    "ranking": 716663,
     "recentSubmissions": [
       {
-        "title": "Jump Game",
+        "title": "Super Egg Drop",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797679004"
+        "timestamp": "1797769601"
       },
       {
-        "title": "Jump Game",
+        "title": "Super Egg Drop",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797676982"
+        "timestamp": "1797769584"
       },
       {
-        "title": "Jump Game",
-        "statusDisplay": "Time Limit Exceeded",
+        "title": "Minimum Cost to Cut a Stick",
+        "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1797676625"
+        "timestamp": "1797764229"
       }
     ],
     "totals": {
-      "easy": 981,
-      "medium": 2164,
-      "hard": 1002
+      "easy": 982,
+      "medium": 2166,
+      "hard": 1003
     }
   },
-  "lastUpdated": "2026-12-20T03:01:50.960Z"
+  "lastUpdated": "2026-12-21T03:24:30.749Z"
 }
