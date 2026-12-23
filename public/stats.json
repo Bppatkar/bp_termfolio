@@ -12,36 +12,36 @@
     }
   },
   "leetcode": {
-    "solved": 245,
+    "solved": 247,
     "easy": 100,
-    "medium": 126,
+    "medium": 128,
     "hard": 19,
-    "ranking": 709385,
+    "ranking": 698730,
     "recentSubmissions": [
+      {
+        "title": "Reorganize String",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1797956706"
+      },
+      {
+        "title": "Count and Say",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1797938590"
+      },
       {
         "title": "Decode String",
         "statusDisplay": "Accepted",
         "lang": "javascript",
         "timestamp": "1797913082"
-      },
-      {
-        "title": "Sum of Beauty of All Substrings",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1797857561"
-      },
-      {
-        "title": "Reverse Words in a String",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1797855976"
       }
     ],
     "totals": {
       "easy": 982,
       "medium": 2166,
-      "hard": 1003
+      "hard": 1004
     }
   },
-  "lastUpdated": "2026-12-22T04:59:46.611Z"
+  "lastUpdated": "2026-12-23T04:15:54.592Z"
 }
