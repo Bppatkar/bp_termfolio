@@ -16,25 +16,25 @@
     "easy": 100,
     "medium": 129,
     "hard": 19,
-    "ranking": 688514,
+    "ranking": 688807,
     "recentSubmissions": [
+      {
+        "title": "Min Cost to Connect All Points",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1798167167"
+      },
+      {
+        "title": "Repeated String Match",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1798105503"
+      },
       {
         "title": "Repeated String Match",
         "statusDisplay": "Accepted",
         "lang": "javascript",
         "timestamp": "1798021826"
-      },
-      {
-        "title": "Repeated String Match",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1798005907"
-      },
-      {
-        "title": "Repeated String Match",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1798003839"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 1004
     }
   },
-  "lastUpdated": "2026-12-24T04:22:59.381Z"
+  "lastUpdated": "2026-12-25T04:01:42.276Z"
 }
