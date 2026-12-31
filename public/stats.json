@@ -2,7 +2,7 @@
   "github": {
     "publicRepos": 118,
     "followers": 2,
-    "currentStreak": 14,
+    "currentStreak": 0,
     "longestStreak": 56,
     "yearlyContributions": {
       "2023": 37,
@@ -12,29 +12,29 @@
     }
   },
   "leetcode": {
-    "solved": 252,
-    "easy": 104,
+    "solved": 253,
+    "easy": 105,
     "medium": 129,
     "hard": 19,
-    "ranking": 679603,
+    "ranking": 676372,
     "recentSubmissions": [
       {
-        "title": "Pascal's Triangle II",
+        "title": "Minimum Depth of Binary Tree",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1798604310"
+        "timestamp": "1798688194"
       },
       {
-        "title": "Pascal's Triangle",
+        "title": "Single Number",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1798532270"
+        "timestamp": "1798687387"
       },
       {
-        "title": "Roman to Integer",
+        "title": "Minimum Depth of Binary Tree",
         "statusDisplay": "Accepted",
         "lang": "javascript",
-        "timestamp": "1798436487"
+        "timestamp": "1798686241"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 1006
     }
   },
-  "lastUpdated": "2026-12-30T04:24:51.025Z"
+  "lastUpdated": "2026-12-31T04:34:52.543Z"
 }
