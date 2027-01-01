@@ -2,22 +2,28 @@
   "github": {
     "publicRepos": 118,
     "followers": 2,
-    "currentStreak": 0,
+    "currentStreak": 1,
     "longestStreak": 56,
     "yearlyContributions": {
-      "2023": 37,
       "2024": 222,
       "2025": 1369,
-      "2026": 820
+      "2026": 822,
+      "2027": 0
     }
   },
   "leetcode": {
-    "solved": 253,
-    "easy": 105,
+    "solved": 254,
+    "easy": 106,
     "medium": 129,
     "hard": 19,
-    "ranking": 676372,
+    "ranking": 673089,
     "recentSubmissions": [
+      {
+        "title": "Convert Sorted Array to Binary Search Tree",
+        "statusDisplay": "Accepted",
+        "lang": "javascript",
+        "timestamp": "1798776225"
+      },
       {
         "title": "Minimum Depth of Binary Tree",
         "statusDisplay": "Accepted",
@@ -29,12 +35,6 @@
         "statusDisplay": "Accepted",
         "lang": "javascript",
         "timestamp": "1798687387"
-      },
-      {
-        "title": "Minimum Depth of Binary Tree",
-        "statusDisplay": "Accepted",
-        "lang": "javascript",
-        "timestamp": "1798686241"
       }
     ],
     "totals": {
@@ -43,5 +43,5 @@
       "hard": 1006
     }
   },
-  "lastUpdated": "2026-12-31T04:34:52.543Z"
+  "lastUpdated": "2027-01-01T04:50:11.961Z"
 }
